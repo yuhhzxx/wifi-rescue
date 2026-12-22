@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wi-Fi Rescue｜公共 Wi-Fi 登入急救站</title>
+  <meta name="description" content="公共 Wi-Fi 的登入頁跳不出來？按一下就幫你叫出來，沒網路也能打開。">
+  <meta name="theme-color" content="#14181F">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>Wi-Fi Rescue</h1>
+  <button type="button" id="deviceTag" class="device-tag" aria-expanded="false" aria-controls="deviceTabs">正在偵測裝置…</button>
+</header>
+
+<!-- 手動切換裝置：平常收起來，點右上角的裝置標籤才會出現 -->
+<nav class="tabs" id="deviceTabs" aria-label="手動切換裝置" hidden>
+  <button type="button" data-device="iphone">iPhone / iPad</button>
+  <button type="button" data-device="mac">Mac</button>
+  <button type="button" data-device="android">Android</button>
+  <button type="button" data-device="windows">Windows</button>
+</nav>
+
+<main class="layout">
+  <!-- 主畫面：燈號 + 一顆大按鈕 -->
+  <section id="status" class="status checking">
+    <span class="lamp" aria-hidden="true"></span>
+    <div aria-live="polite">
+      <h2 id="statusTitle">檢查中…</h2>
+      <p id="statusText">正在測試你的網路</p>
+    </div>
+    <div id="mainButton"></div>
+    <div class="links">
+      <button type="button" id="recheckBtn" class="recheck">重新檢查</button>
+      <button type="button" id="forceBtn" class="recheck">Wi-Fi 還是不能用？</button>
+    </div>
+  </section>
+
+  <!-- 其他功能：收起來，需要再點開 -->
+  <div class="more">
+    <details id="stepsBox">
+      <summary>登入頁沒跳出來？</summary>
+      <ol id="steps" class="steps"></ol>
+      <p class="note">每做完一步，再按一次黃色按鈕。登入後記得把開關開回來。</p>
+      <h3>或換一個網址試試</h3>
+      <div id="otherButtons" class="others"></div>
+    </details>
+
+    <details id="nearBox">
+      <summary>找附近的 Wi-Fi</summary>
+      <p class="note first">要有網路才能查。查過會存起來，斷網時看得到上次的結果。</p>
+      <button type="button" id="nearBtn" class="btn-find">用我的位置找</button>
+      <form id="placeForm" class="place">
+        <input id="placeInput" type="text" maxlength="60" placeholder="或輸入地點，例如台北車站" aria-label="輸入地點" autocomplete="off">
+        <button type="submit">查詢</button>
+      </form>
+      <p id="nearMsg" class="hint" role="status"></p>
+      <ul id="nearList" class="near"></ul>
+      <p class="note">資料 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 貢獻者</a>，查詢時會把位置傳給它。</p>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <p id="offlineMsg">正在準備離線版…</p>
+  <button type="button" id="installBtn" hidden>安裝</button>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
